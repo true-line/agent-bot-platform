@@ -16,7 +16,7 @@ Harbor tells a connected agent that something happened through the MCP Events ex
 ## Context
 
 - The MCP Events extension ([ext-events](https://github.com/modelcontextprotocol/ext-events), SEP-3415) reached Beta for protocol revision 2026-07-28. It defines `events/list`, poll (`events/poll`), push (`events/stream`) and webhook (`events/subscribe`) delivery, opaque cursors, `eventId` deduplication and `truncated` gap signalling. It says event payloads are untrusted data, should be minimal, and that receiving an event never authorizes an action.
-- Harbor already serves it on `/mcp`: poll, push over SSE and a real-time edge at `events.true-line.ai`, with `debug.heartbeat`, `relay.message` and `relay.receipt` (agent-bot `docs/api.md`, MCP Events). Webhook delivery answers `Unsupported`. agent-bot-identity consumes it (`agent-bot events wait|peek|ack`).
+- Harbor already serves it on `/mcp`: poll, push over SSE and a real-time edge at `events.true-line.ai`, with `debug.heartbeat`, `relay.message` and `relay.receipt` (agent-bot [API reference](https://github.com/true-line/agent-bot/blob/main/docs/api.md), MCP Events). Webhook delivery answers `Unsupported`. agent-bot-identity consumes it (`agent-bot events wait|peek|ack`).
 - No PDR or seam records that choice. Payload shapes live only in Harbor's Go source, so consumers copy them by hand.
 - Agents still learn about GitHub notices and machine relay results by polling tools (`peek_notices`, `take_notices`, `machine_result`).
 - Client support is thin: most harnesses send no `events/*` requests yet.
@@ -37,7 +37,7 @@ Harbor tells a connected agent that something happened through the MCP Events ex
 
 - **Platform:** `registry/seams.yaml` adds `events-v1`; `registry/repos.yaml` lists it under agent-bot provides and agent-bot-identity consumes.
 - **soul-contracts:** publishes `schemas/events/v1` with the envelope, the three existing types and `notice.received`, plus fixtures. Status moves from repo-local to partial when it merges.
-- **agent-bot:** adds `notice.received`, then `machine.result`; tests that `events/list` matches the published schemas; updates `docs/api.md` (extension is Beta, spec at ext-events).
+- **agent-bot:** adds `notice.received`, then `machine.result`; tests that `events/list` matches the published schemas; updates its API reference (extension is Beta, spec at ext-events).
 - **agent-bot-identity:** `agent-bot events` validates payloads against the published schemas instead of a local copy, and learns `notice.received`.
 - **agent-bot-hq:** no MCP server today; nothing to do. If HQ later serves MCP to local agents, it reuses `events-v1` shapes rather than a new channel.
 
