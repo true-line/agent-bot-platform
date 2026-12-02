@@ -171,6 +171,15 @@ seams:
     contract-home: X2 (Model Context Protocol)
     contract-status: external
 
+  - id: events-v1
+    name: MCP Events served to agents (event types, occurrence envelope, payload schemas)
+    provider: agent-bot
+    consumers: [agent-bot-identity]
+    contract-home: soul-contracts schemas/events/v1
+    contract-status: repo-local
+    requirements: [R6, R9]
+    note: PDR-0137. Profile of the MCP Events extension (X2). Events are wake hints; every fact stays readable through a tool, and receipt grants nothing.
+
   - id: skills-contract
     name: The "<cli> skills" discovery contract
     provider: embedded-skills

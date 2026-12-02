@@ -32,6 +32,7 @@ The interfaces between repositories and where each contract lives. A seam is the
 | `identity-cli` The agent-bot shim and the agent-bot-identity commands used by a Soul's members | agent-bot-identity | agent-bot-souls | agent-bot-identity README | repo-local |
 | `a2a-gateway` Agent2Agent gateway at the edge, preserving provenance | agent-bot-comms | none | X3 (Agent2Agent Protocol) | external |
 | `mcp-tools` MCP tools served by the identity service | agent-bot | none | X2 (Model Context Protocol) | external |
+| `events-v1` MCP Events served to agents (event types, occurrence envelope, payload schemas) | agent-bot | agent-bot-identity | soul-contracts schemas/events/v1 | repo-local |
 | `skills-contract` The "<cli> skills" discovery contract | embedded-skills | none | embedded-skills docs/ | repo-local |
 
 ## Notes
@@ -50,4 +51,5 @@ The interfaces between repositories and where each contract lives. A seam is the
 - `error-registry`: 24 codes exist with empty descriptions and retryable null.
 - `fixtures`: requirements R7
 - `identity-cli`: PDR-0037. agent-bot is a shim that runs agent-bot-<name>; with agent-bot-hq installed it resolves names from the daemon's pinned plugins, never from PATH.
+- `events-v1`: requirements R6, R9; PDR-0137. Profile of the MCP Events extension (X2). Events are wake hints; every fact stays readable through a tool, and receipt grants nothing.
 - `skills-contract`: Adjacent; no platform consumer yet.

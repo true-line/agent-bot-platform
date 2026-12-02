@@ -99,6 +99,7 @@ nav:
       - 04-decisions/PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md
       - 04-decisions/PDR-0130-one-disposable-guest-owner-review.md
       - 04-decisions/PDR-0135-independent-soul-runtime.md
+      - 04-decisions/PDR-0137-mcp-events-are-the-server-to-agent-event-channel.md
   - Security and privacy:
       - 05-security-privacy/README.md
       - 05-security-privacy/threat-model.md

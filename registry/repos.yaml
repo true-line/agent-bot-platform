@@ -121,7 +121,7 @@ repos:
       - Policy and lifecycle decisions for linked machines, the control signing key and the relay of owner-signed requests (PDR-0047)
     must-not-own:
       - Execution on a host, or any record that adds authority without the owner's device presence (R2, PDR-0047)
-    provides: [identity-service-api, catalog-signing, mcp-tools, control-v1]
+    provides: [identity-service-api, catalog-signing, mcp-tools, control-v1, events-v1]
     consumes: [observation-v1, wire-v1]
     criteria: [C1]
     disposition: keep
@@ -242,7 +242,7 @@ repos:
       - HQ authority, keyd, approvals, census (move to agent-bot-hq per agent-bot-identity ADR-1183; built into HQ, not a plugin, per PDR-0027)
       - Soul runtime entry point (move to the Soul runtime repo)
     provides: [identity-cli]
-    consumes: [hq-plugin-contract, identity-service-api, fixtures]
+    consumes: [hq-plugin-contract, identity-service-api, fixtures, events-v1]
     criteria: [C2]
     disposition: keep-and-split
     follow-up: Retire docs/identity-contract.md in favor of the platform glossary.

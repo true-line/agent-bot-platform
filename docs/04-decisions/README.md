@@ -2,7 +2,7 @@
 Status: Proposed
 Doc-Type: index
 Owner: product-owner
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-02
 ---
 
 # Decisions
@@ -35,6 +35,7 @@ Platform decision records (PDRs) are the decisions that bind more than one repos
 | [PDR-0121](PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md) | Keep Stage 2a snapshots in Machine admin custody | Accepted 2026-11-22; successor integration pending |
 | [PDR-0130](PDR-0130-one-disposable-guest-owner-review.md) | Review one disposable Stage 2a guest plan from the owner Mac | Accepted 2026-11-23 for source preparation; original plan superseded unapplied |
 | [PDR-0135](PDR-0135-independent-soul-runtime.md) | Keep Souls independent of HQ and defer IDE integration | Proposed |
+| [PDR-0137](PDR-0137-mcp-events-are-the-server-to-agent-event-channel.md) | MCP Events are the server-to-agent event channel | Proposed |
 
 ## How a decision is made
 
