@@ -166,5 +166,5 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
 
 ## DRIFT-029 Planning records derived from the papers
 
-- **Conflict.** The [owner statement](owner-statement.md) makes Machine the privileged local authority, HQ a pass-through to Harbor and the runtime an independent project, built in that order with short, attainable gates. The roadmap stages, the T-series stage gates and the PDRs derived from the papers make HQ the enforcement host and gate the pilot on protected physical qualification.
-- **Resolution.** Review the roadmap, stage gates and each PDR against the statement. Supersede or amend what conflicts. Until then the statement wins.
+- **Conflict.** Roadmap stages, T-series gates and paper-derived PDRs make HQ the enforcement host and gate the pilot on protected qualification, against the [owner statement](owner-statement.md).
+- **Resolution.** Review each against the statement, which wins meanwhile.
