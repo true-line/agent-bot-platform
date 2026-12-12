@@ -163,3 +163,8 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
 ## DRIFT-028 Soul traffic and the HQ service account
 
 - **Open.** HQ relays Comms to Harbor. Reconcile protected broker scope across PDR-0135, PDR-0037, PDR-0052 and PDR-0102.
+
+## DRIFT-029 Planning records derived from the papers
+
+- **Conflict.** The [owner statement](owner-statement.md) makes Machine the privileged local authority, HQ a pass-through to Harbor and the runtime an independent project, built in that order with short, attainable gates. The roadmap stages, the T-series stage gates and the PDRs derived from the papers make HQ the enforcement host and gate the pilot on protected physical qualification.
+- **Resolution.** Review the roadmap, stage gates and each PDR against the statement. Supersede or amend what conflicts. Until then the statement wins.

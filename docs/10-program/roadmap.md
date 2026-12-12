@@ -8,6 +8,8 @@ Sources: S6 §13; S7 §2
 
 # Roadmap
 
+The [owner statement](../00-governance/owner-statement.md) outranks this page. Its build order and v1 scope apply where they differ from the stages below ([DRIFT-029](../00-governance/drift-register.md#drift-029-planning-records-derived-from-the-papers)).
+
 Stages exit on evidence. S6 estimates the dates. [PDR-0085](../04-decisions/PDR-0085-macos-first-protected-pilot.md) sets the host order.
 
 ## Stages
