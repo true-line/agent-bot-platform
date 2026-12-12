@@ -51,12 +51,12 @@ Security and privacy are required, and they are bounded by delivery. The platfor
 
 - No stage, test or phase runs for weeks on end.
 - No requirement is set that cannot be attained with the hardware and time available.
-- A security control that blocks a working v1 is moved to the post-v1 list and named there.
+- A security control that blocks a working pilot is moved to the v1 list or the post-v1 list and named there.
 - Development on the owner's machines keeps every cache and build artifact on an external drive. Nothing of that kind is written to the internal disk.
 
-## v1 scope and acceptance
+## Pilot scope and acceptance
 
-v1 is macOS only. Each step is done when the bar below is met on one Mac.
+Steps 1 and 2 make up the pilot release (0.x), which runs on the owner's own Macs. It is not v1. The pilot is macOS only. Each step is done when the bar below is met on one Mac.
 
 | Step | Done when |
 |---|---|
@@ -65,7 +65,7 @@ v1 is macOS only. Each step is done when the bar below is met on one Mac.
 
 ### HQ without Machine
 
-What HQ does without Machine is controlled by settings. In v1 it does the following.
+What HQ does without Machine is controlled by settings. In the pilot it does the following.
 
 - Holds secrets in memory or in a 0600 file, and states plainly that agents running in the same user context can reach them.
 - Syncs the exposed settings with Harbor when the user connects to Harbor.
@@ -73,7 +73,7 @@ What HQ does without Machine is controlled by settings. In v1 it does the follow
 
 ### UI
 
-The local UI is in v1. It is the Harbor UI reused, with feature tags limiting what each install shows. Machine gets no UI. HQ shows these pages locally: Devices (this machine only), Harnesses, Vault, Apps, Settings (Agent-Bot, macOS and `defaults`-backed app settings) and Events. Board, Governance, Issuances, Data and Timeline stay Harbor-only.
+The local UI is in the pilot. It is the Harbor UI reused, with feature tags limiting what each install shows. Machine gets no UI. HQ shows these pages locally: Devices (this machine only), Harnesses, Vault, Apps, Settings (Agent-Bot, macOS and `defaults`-backed app settings) and Events. Board, Governance, Issuances, Data and Timeline stay Harbor-only.
 
 ### Security decisions that stay
 
@@ -83,7 +83,14 @@ The local UI is in v1. It is the Harbor UI reused, with feature tags limiting wh
 
 ### Harness accounts
 
-CLI harnesses run under their service accounts. Desktop-app harnesses run in the owner's account in v1 and are labelled that way. A macOS service account is an ordinary user record with no GUI session of its own, and a test on 2026-12-12 showed both sandboxed and non-sandboxed apps crashing at launch when started as one inside the logged-in user's session. Running an app's backend headless under the service account is a later option.
+CLI harnesses run under their service accounts. Desktop-app harnesses run in the owner's account in the pilot and are labelled that way. A macOS service account is an ordinary user record with no GUI session of its own, and a test on 2026-12-12 showed both sandboxed and non-sandboxed apps crashing at launch when started as one inside the logged-in user's session. Running an app's backend headless under the service account is a later option.
+
+## v1
+
+v1 is the first release that is a deliverable, complete product. It is macOS only. Beyond the pilot it includes the following, and the owner sets the rest of its scope after the pilot.
+
+- Pairing a new HQ with Machine needs the owner's presence on that Mac. The pilot pairs with one command run by the Mac's admin.
+- Machine holds HQ's Harbor device key and signs with it through keyd and the Secure Enclave ([PDR-0091](../04-decisions/PDR-0091-host-privileged-custody.md)), from a signed keyd release. In the pilot the device key is a file in HQ's own service account, and the Machine-held signing code is kept behind a flag.
 
 ## Post-v1
 

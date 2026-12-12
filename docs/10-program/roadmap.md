@@ -13,11 +13,11 @@ The [owner statement](../00-governance/owner-statement.md) sets the build order.
 ## How a milestone exits
 
 - A milestone is done when it works on the owner's Macs. Check it first on a fresh clone of the base tart VM, then on one physical Mac.
-- A milestone is sized to finish in about two weeks. If it can't, split it, or move the control that blocks it to [post-v1](#post-v1) and name it there.
-- v1 is macOS only.
+- A milestone is sized to finish in about two weeks. If it can't, split it, or move the control that blocks it to [v1](#v1) or [post-v1](#post-v1) and name it there.
+- Steps 1 and 2 are the pilot release (0.x) on the owner's own Macs. v1 is the complete product that follows. Both are macOS only.
 - Builds, caches and temporary files on the owner's machines go on the external drive, never the internal disk.
 
-## Machine track (v1 step 1)
+## Machine track (pilot step 1)
 
 | Milestone | Done when |
 |---|---|
@@ -27,7 +27,7 @@ The [owner statement](../00-governance/owner-statement.md) sets the build order.
 
 How much of this already exists has not been checked. Start with a clean install on the VM. Machine 3 fetches from Homebrew's sources directly ([PDR-0141](../04-decisions/PDR-0141-machine-homebrew-network-access.md)). After step 1, Machine creates harness service accounts ([PDR-0098](../04-decisions/PDR-0098-owner-approval-for-harness-accounts-on-macos.md)) when the runtime track needs them.
 
-## HQ track (v1 step 2)
+## HQ track (pilot step 2)
 
 | Milestone | Done when |
 |---|---|
@@ -37,9 +37,9 @@ How much of this already exists has not been checked. Start with a clean install
 | HQ 4: without Machine | With Machine absent, HQ holds secrets in memory or a 0600 file, says that agents in the same user context can reach them, and shows what it can't do. |
 | HQ 5: fleet | Machine and HQ run on the owner's other Macs, and Harbor lists and manages them. |
 
-HQ 4 does not depend on the earlier HQ milestones. With Machine installed, HQ runs in its own service account, which Machine creates at install. An install that Harbor relays still needs the owner's device presence on that Mac in v1.
+HQ 4 does not depend on the earlier HQ milestones. With Machine installed, HQ runs in its own service account, which Machine creates at install. An install that Harbor relays still needs the owner's device presence on that Mac in the pilot.
 
-## Runtime track (v1 step 3)
+## Runtime track (step 3)
 
 The runtime is its own project ([PDR-0135](../04-decisions/PDR-0135-independent-soul-runtime.md)). It starts no later than step 2 and does not wait for HQ to make progress.
 
@@ -50,6 +50,13 @@ The runtime is its own project ([PDR-0135](../04-decisions/PDR-0135-independent-
 | Runtime 3: relay | HQ carries a Soul's communications through Harbor to another of the owner's Macs. The [Agent Comms run #133](https://github.com/true-line/agent-bot-platform/issues/133) belongs here. |
 
 The runtime track chooses which T-series tests to run at each milestone. The [test strategy](../07-verification/test-strategy.md#entry-and-exit) describes the mapping. None of those tests gates the Machine or HQ track.
+
+## v1
+
+v1 is a deliverable, complete product. The [owner statement](../00-governance/owner-statement.md#v1) lists what it adds to the pilot so far:
+
+- Owner-presence approval for pairing a new HQ with Machine.
+- Machine-held Harbor device signing through keyd and the Secure Enclave, from a signed keyd release.
 
 ## Post-v1
 
