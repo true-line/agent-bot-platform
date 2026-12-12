@@ -1,5 +1,5 @@
 ---
-Status: Proposed
+Status: Accepted
 Doc-Type: governance
 Owner: product-owner
 Last-Reviewed: 2026-12-12
@@ -7,7 +7,7 @@ Last-Reviewed: 2026-12-12
 
 # Owner statement of intent
 
-This statement is the owner's intent for the platform and outranks every other planning record. The owner approved its text on 2026-12-12; it becomes Accepted when the owner approves the PR that adds it.
+This statement is the owner's intent for the platform and outranks every other planning record. The owner approved its text on 2026-12-12.
 
 - The papers in `docs/papers` and `docs/archive` are reference material. They were written by AI agents and are not requirements.
 - The [roadmap](../10-program/roadmap.md) stages, the conformance gates T01 to T30 and the PDRs derived from those papers are under review against this statement. Where one conflicts with it, this statement wins. [DRIFT-029](drift-register.md#drift-029-planning-records-derived-from-the-papers) tracks the review.
