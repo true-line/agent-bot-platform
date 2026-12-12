@@ -2,7 +2,7 @@
 Status: Draft
 Doc-Type: concept
 Owner: product-owner
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Sources: S6 §1, §2, §15
 ---
 
@@ -30,7 +30,7 @@ The pilot follows S6 section 2 with the interface scope recorded in [PDR-0135](.
 - One terminal conversation with the Soul, an HQ administration CLI and a minimal owner console.
 - A harness uses its own provider for model calls. The pilot exercises one approved model destination and one external service.
 - Durable tasks and action receipts, interruption and recovery.
-- The pilot targets protected macOS. Linux and Windows are secondary targets with separate host qualification. [Host priority](../04-decisions/PDR-0085-macos-first-protected-pilot.md)
+- v1 is macOS only, and protected qualification is post-v1. Linux and then Windows follow after v1 ([owner statement](../00-governance/owner-statement.md)).
 
 ## Out of scope for the MVP
 

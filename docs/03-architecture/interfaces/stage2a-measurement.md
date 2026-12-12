@@ -1,8 +1,8 @@
 ---
-Status: Draft
+Status: Retired
 Doc-Type: interface
 Owner: product-owner
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Normative-Source: PDR-0102, PDR-0121
 ---
 
@@ -12,11 +12,8 @@ This exact byte and custody rule implements the
 [qualification decision](../../04-decisions/PDR-0102-protected-adapter-qualification.md#controlled-stage-2a-soul-measurement)
 as amended for frozen-copy custody by
 [PDR-0121](../../04-decisions/PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md).
-The owner accepted the A-owned successor in PDR-0121. It takes effect only
-when matching contract and implementations are released. Until then the
-current root-owned staging and snapshot rule below remains the protected
-qualification gate. The owner rejected a root helper; the current nonroot
-Machine draft cannot satisfy that gate by adding one.
+
+**Retired 2026-12-12.** Stage 2a closed without exit. PDR-0102 is superseded and PDR-0121 is retired, so this rule is history. Protected qualification is [post-v1](../../10-program/roadmap.md#post-v1) and will need a fresh rule.
 
 This gate measures the HQ-hosted broker layout. A change of broker placement requires separate qualification (DRIFT-028).
 

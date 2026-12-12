@@ -12,7 +12,7 @@ Affects: [identity-cli, hq-plugin-contract]
 
 # PDR-0037 agent-bot executables are daemon plugins behind a shim
 
-Each component ships its own `agent-bot-*` executable. `agent-bot` is a light shim CLI that hands `agent-bot <name> …` to `agent-bot-<name>`. When agent-bot-daemon is installed, every `agent-bot-*` package is a plugin to it. This is the owner's existing design. The platform records did not state it, and the agent-bot-daemon plan read them as one CLI owned by agent-bot-identity.
+Each component ships its own `agent-bot-*` executable. `agent-bot` is a light shim CLI that hands `agent-bot <name> …` to `agent-bot-<name>`. When agent-bot-daemon is installed, a package may register with it as a plugin, and Machine and Souls also run without it. This is the owner's existing design. The platform records did not state it, and the agent-bot-daemon plan read them as one CLI owned by agent-bot-identity.
 
 **Amended 2026-12-12.** Keep one executable per component and the `agent-bot` shim. A package is not required to register as an HQ plugin, because Machine and Souls run without HQ. See the [planning review](../00-governance/planning-review.md).
 
@@ -32,7 +32,7 @@ Each component ships its own `agent-bot-*` executable. `agent-bot` is a light sh
 
    Each executable runs on its own, without the daemon. A repository rename renames its executable by the same rule.
 2. **`agent-bot` is a shim CLI.** `agent-bot <name> …` execs `agent-bot-<name>` with the remaining arguments, inherits stdio, and returns its exit code. It has no options, no config and no authority of its own.
-3. **With agent-bot-daemon installed, every `agent-bot-*` package is a daemon plugin.**
+3. **With agent-bot-daemon installed, an `agent-bot-*` package may be a daemon plugin.** No package is required to register.
    - It registers through `hq-plugin-contract`, in the trust domain its catalog entry gives it. Examples: comms registers its broker mode; identity registers member surfaces (PDR-0027); souls registers the Soul runtime's HQ side.
    - The shim resolves `<name>` from the daemon's installed, pinned plugins. It never runs an `agent-bot-<name>` it merely finds on PATH.
    - Without the daemon, it runs only the `agent-bot-*` executables installed beside it.
