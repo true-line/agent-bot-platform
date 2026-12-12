@@ -144,7 +144,7 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
   and the owner's longstanding HQ-mediated boundary.
 - **Resolution.** HQ performs network exchange over authenticated local
   requests; Machine admin/root paths and children are denied direct IPv4,
-  IPv6 and DNS. Refuse unavailable routes and prove denial on the host.
+  IPv6 and DNS, except Homebrew's sources under PDR-0141. Refuse unavailable routes and prove denial on the host.
 
 ## DRIFT-027 Cooperative report requires protected finalization
 
@@ -166,5 +166,4 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
 
 ## DRIFT-029 Planning records derived from the papers
 
-- **Conflict.** Roadmap stages, T-series gates and paper-derived PDRs make HQ the enforcement host and gate the pilot on protected qualification, against the [owner statement](owner-statement.md).
-- **Resolution.** Classified in the [planning review](planning-review.md). Four owner calls are open, and the statement wins meanwhile.
+- **Resolved 2026-12-12.** [Full record](drift-register-resolved.md#drift-029-planning-records-derived-from-the-papers).

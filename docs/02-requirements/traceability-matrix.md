@@ -21,7 +21,7 @@ Which conformance tests prove each requirement, at which stage, and which tests 
 | R4 Owner assigns roles; evaluations advise | T22 | 3 |  |
 | R5 One ceiling, sub-allocations | T11, T26 | 2b |  |
 | R6 External material is data | T04, T10, T19 | 1, 2b |  |
-| R7 Contracts first; N and N-1 | T14 | 0 |  |
+| R7 Versioned contracts; N and N-1 | T14 | 0 |  |
 | R8 Honest profiles | T21 | 2a |  |
 | R9 Uplinks optional | T13, T25 | 2b, 4 |  |
 | R10 Vendor-neutral contracts | none | none | Schema review in WP1; no vendor token in any fixture |

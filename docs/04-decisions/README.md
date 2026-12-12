@@ -49,6 +49,7 @@ Platform decision records (PDRs) are the decisions that bind more than one repos
 |---|---|---|
 | [PDR-0091](PDR-0091-host-privileged-custody.md) | Administrative custody of privileged host keys and operations across all paths | Proposed record of owner clarification |
 | [PDR-0093](PDR-0093-standalone-hq-secure-enclave-signing.md) | Allow explicit standalone HQ Secure Enclave signing in its dedicated account when Machine is not installed | Owner approved exception; PR pending |
+| [PDR-0141](PDR-0141-machine-homebrew-network-access.md) | Let Machine's Homebrew operation reach Homebrew's sources | Accepted 2026-12-12; amends PDR-0091 |
 
 ## Related pages
 

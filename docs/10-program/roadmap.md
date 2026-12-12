@@ -25,7 +25,7 @@ The [owner statement](../00-governance/owner-statement.md) sets the build order.
 | Machine 2: secrets | Through the shim, Machine stores a secret and returns it three ways: as a 0600 file, in the keychain and with a Secure Enclave key. |
 | Machine 3: maintain | Through the shim, Machine performs one Homebrew install on request. Step 1 is done. |
 
-How much of this already exists has not been checked. Start with a clean install on the VM. Machine 3 depends on owner call 4 in the planning review. After step 1, Machine creates harness service accounts ([PDR-0098](../04-decisions/PDR-0098-owner-approval-for-harness-accounts-on-macos.md)) when the runtime track needs them.
+How much of this already exists has not been checked. Start with a clean install on the VM. Machine 3 fetches from Homebrew's sources directly ([PDR-0141](../04-decisions/PDR-0141-machine-homebrew-network-access.md)). After step 1, Machine creates harness service accounts ([PDR-0098](../04-decisions/PDR-0098-owner-approval-for-harness-accounts-on-macos.md)) when the runtime track needs them.
 
 ## HQ track (v1 step 2)
 
@@ -37,7 +37,7 @@ How much of this already exists has not been checked. Start with a clean install
 | HQ 4: without Machine | With Machine absent, HQ holds secrets in memory or a 0600 file, says that agents in the same user context can reach them, and shows what it can't do. |
 | HQ 5: fleet | Machine and HQ run on the owner's other Macs, and Harbor lists and manages them. |
 
-HQ 4 does not depend on the earlier HQ milestones. Owner calls 1 and 2 in the planning review apply to HQ 1, HQ 2 and HQ 5.
+HQ 4 does not depend on the earlier HQ milestones. With Machine installed, HQ runs in its own service account, which Machine creates at install. An install that Harbor relays still needs the owner's device presence on that Mac in v1.
 
 ## Runtime track (v1 step 3)
 

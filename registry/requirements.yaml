@@ -33,12 +33,14 @@ requirements:
   - security
 - id: R2
   title: Execution stays local
-  statement: HQ controls local lifecycle and requests protected host operations from Agent Machine, which authorizes and executes them in the secure administrative account by default. PDR-0093 permits only standalone Secure Enclave signing under its stated conditions. In a local-only deployment
-    HQ also decides them. On a machine the owner has linked, Harbor decides and HQ enforces; an action that
-    adds authority carries the owner's device presence signature, verified on the host. Relays deliver messages
-    and presence; no remote tier obtains an execution channel.
+  statement: Agent Machine authorizes and performs privileged host operations in the secure administrative
+    account. HQ requests them over the signed local channel and connects the machine to Harbor. PDR-0093 permits
+    only standalone Secure Enclave signing under its stated conditions. In a local-only deployment HQ and Machine
+    decide them. On a machine the owner has linked, Harbor decides policy; an action that adds authority, including
+    an install Harbor relays, carries the owner's device presence signature, verified on the host. Relays deliver
+    messages and presence; no remote tier obtains an execution channel.
   status: Approved
-  source: S6 §2 (draft 0.4), reworded by PDR-0047 and clarified by PDR-0091
+  source: S6 §2 (draft 0.4), reworded by PDR-0047, clarified by PDR-0091 and reworded by the planning review (owner, 2026-12-12)
   specified-in: S6 §3, 4 (administration), 5, 6; PDR-0047
   verified-by:
   - T12
@@ -105,12 +107,12 @@ requirements:
   - security
   - intelligence
 - id: R7
-  title: Contracts first; N and N-1
-  statement: Cross-component behavior is specified and tested before implementations depend on it. The
-    wire supports the current and previous supported major contract versions, with explicit capability
-    negotiation.
+  title: Versioned contracts; N and N-1
+  statement: Cross-component behavior is specified in a versioned contract that ships with the first release
+    that depends on it. The wire supports the current and previous supported major contract versions, with
+    explicit capability negotiation.
   status: Approved
-  source: S6 §2 (draft 0.4)
+  source: S6 §2 (draft 0.4), reworded by the planning review (owner, 2026-12-12)
   specified-in: S6 §6, 12, Appendix A
   verified-by:
   - T14

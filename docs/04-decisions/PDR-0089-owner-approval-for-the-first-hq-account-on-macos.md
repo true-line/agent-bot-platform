@@ -17,7 +17,7 @@ Mac. The operator takes Machine's saved plan to the local Approvals UI and
 returns its signed proof to Machine. The owner approved the original first-HQ
 transfer in [PR #90](https://github.com/true-line/agent-bot-platform/pull/90). [Owner choice](https://github.com/true-line/agent-bot-platform/discussions/89#discussioncomment-19724884)
 
-**Superseded 2026-12-12** by the [owner statement](../00-governance/owner-statement.md). HQ pairs with Machine in HQ track milestone 1. Which account HQ runs in is an owner call in the [planning review](../00-governance/planning-review.md).
+**Superseded 2026-12-12** by the [owner statement](../00-governance/owner-statement.md). HQ pairs with Machine in HQ track milestone 1. HQ runs in its own service account, which Machine creates at install, and pairing is the only ceremony. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

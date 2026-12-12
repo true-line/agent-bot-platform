@@ -19,7 +19,7 @@ The twelve product requirements every component must uphold, and the quality-att
 | R4 | Owner assigns roles; evaluations advise | intelligence, privacy, security | T22 | 3 |
 | R5 | One ceiling, sub-allocations | security, operability | T11, T26 | 2b |
 | R6 | External material is data | security, intelligence | T04, T10, T19 | 1 (T04), 2b |
-| R7 | Contracts first; N and N-1 | extensibility | T14 | 0 |
+| R7 | Versioned contracts; N and N-1 | extensibility | T14 | 0 |
 | R8 | Honest profiles | security, accuracy | T21 | 2a |
 | R9 | Uplinks optional | reliability | T13, T25 | 2b (T25), 4 (T13) |
 | R10 | Vendor-neutral contracts | extensibility | none; Schema review in WP1; no vendor token in any fixture | 0 |
@@ -36,9 +36,9 @@ Status: Approved. Source: S6 §2 (draft 0.4). Specified in S6 §3, 5, 11.
 
 ### R2 Execution stays local
 
-HQ controls local lifecycle and requests protected host operations from Agent Machine, which authorizes and executes them in the secure administrative account by default. PDR-0093 permits only standalone Secure Enclave signing under its stated conditions. In a local-only deployment HQ also decides them. On a machine the owner has linked, Harbor decides and HQ enforces; an action that adds authority carries the owner's device presence signature, verified on the host. Relays deliver messages and presence; no remote tier obtains an execution channel.
+Agent Machine authorizes and performs privileged host operations in the secure administrative account. HQ requests them over the signed local channel and connects the machine to Harbor. PDR-0093 permits only standalone Secure Enclave signing under its stated conditions. In a local-only deployment HQ and Machine decide them. On a machine the owner has linked, Harbor decides policy; an action that adds authority, including an install Harbor relays, carries the owner's device presence signature, verified on the host. Relays deliver messages and presence; no remote tier obtains an execution channel.
 
-Status: Approved. Source: S6 §2 (draft 0.4), reworded by PDR-0047 and clarified by PDR-0091. Specified in S6 §3, 4 (administration), 5, 6; PDR-0047.
+Status: Approved. Source: S6 §2 (draft 0.4), reworded by PDR-0047, clarified by PDR-0091 and reworded by the planning review (owner, 2026-12-12). Specified in S6 §3, 4 (administration), 5, 6; PDR-0047.
 
 ### R3 Authority outside the model
 
@@ -64,11 +64,11 @@ External material remains data. Its claimed instructions cannot become owner dir
 
 Status: Approved. Source: S6 §2 (draft 0.4). Specified in S6 §4, 6 (wake), 10.
 
-### R7 Contracts first; N and N-1
+### R7 Versioned contracts; N and N-1
 
-Cross-component behavior is specified and tested before implementations depend on it. The wire supports the current and previous supported major contract versions, with explicit capability negotiation.
+Cross-component behavior is specified in a versioned contract that ships with the first release that depends on it. The wire supports the current and previous supported major contract versions, with explicit capability negotiation.
 
-Status: Approved. Source: S6 §2 (draft 0.4). Specified in S6 §6, 12, Appendix A.
+Status: Approved. Source: S6 §2 (draft 0.4), reworded by the planning review (owner, 2026-12-12). Specified in S6 §6, 12, Appendix A.
 
 ### R8 Honest profiles
 

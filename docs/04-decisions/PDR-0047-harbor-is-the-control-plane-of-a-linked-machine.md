@@ -14,7 +14,7 @@ Affects: [R2, R9, QA-A11Y-01, hq-v1, control-v1, identity-service-api, catalog-s
 
 HQ with no Harbor link is a complete, supported deployment. When the owner links a machine, Harbor becomes its control plane: Harbor decides policy and lifecycle, and HQ remains the only place anything is enforced or executed. The most important consequence: a compromised Harbor can stop work on a linked machine but cannot add authority to it, because every action that adds authority carries the owner's device presence signature and is verified on the host.
 
-**Amended 2026-12-12.** HQ is not the sole enforcement host, and point 14's full-suite parity is not a gate. Points 4 and 12 wait on owner calls 1 and 3 in the [planning review](../00-governance/planning-review.md).
+**Amended 2026-12-12.** HQ is not the sole enforcement host, and point 14's full-suite parity is not a gate. An install that Harbor relays still needs the owner's device presence in v1. Point 12 no longer blocks merges: a contract ships with the first release that uses it. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 
