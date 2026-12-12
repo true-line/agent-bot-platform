@@ -1,115 +1,69 @@
 ---
-Status: Draft
+Status: Proposed
 Doc-Type: plan
 Owner: product-owner
-Last-Reviewed: 2026-11-26
-Sources: S6 §13; S7 §2
+Last-Reviewed: 2026-12-12
+Sources: owner statement
 ---
 
 # Roadmap
 
-The [owner statement](../00-governance/owner-statement.md) outranks this page. Its build order and v1 scope apply where they differ from the stages below ([DRIFT-029](../00-governance/drift-register.md#drift-029-planning-records-derived-from-the-papers)).
+The [owner statement](../00-governance/owner-statement.md) sets the build order. This page cuts it into three independent tracks: Machine, HQ and the runtime. No track waits for another to be useful. The [planning review](../00-governance/planning-review.md) records how the earlier stages, PDRs and gates map onto these tracks.
 
-Stages exit on evidence. S6 estimates the dates. [PDR-0085](../04-decisions/PDR-0085-macos-first-protected-pilot.md) sets the host order.
+## How a milestone exits
 
-## Stages
+- A milestone is done when it works on the owner's Macs. Check it first on a fresh clone of the base tart VM, then on one physical Mac.
+- A milestone is sized to finish in about two weeks. If it can't, split it, or move the control that blocks it to [post-v1](#post-v1) and name it there.
+- v1 is macOS only.
+- Builds, caches and temporary files on the owner's machines go on the external drive, never the internal disk.
 
-| Stage | Planning range | Deliverable | Exit evidence | Recorded state |
-|---|---|---|---|---|
-| 0 Contract baseline | Weeks 1 to 2 | Glossary, schemas, fixtures, threat model, compatibility inventory, traceability | Shared fixtures validate in runtime and broker (T14) | The owner confirmed exit by approving [closeout PR #79](https://github.com/true-line/agent-bot-platform/pull/79), which closed [#66](https://github.com/true-line/agent-bot-platform/issues/66). See [evidence](#stage-0-evidence-and-remaining-work). |
-| 1 Local vertical slice | Weeks 3 to 5 | One Soul, two members, local admission, task ledger, fake adapters | One task completes with scoped proposals and one final commitment | Exit evidence complete 2026-11-17; approval of [#67](https://github.com/true-line/agent-bot-platform/issues/67) confirms exit. T04/T05/T20 passed under `managed-cooperative` ([soul-conformance PR #7](https://github.com/true-line/soul-conformance/pull/7)). [PR #10](https://github.com/true-line/soul-conformance/pull/10) [post-merge CI](https://github.com/true-line/soul-conformance/actions/runs/44104254218) passed 31 tests and `hello.soul` against the pinned runtime and real HQ. Clean reports: [artifact 14336598815](https://github.com/true-line/soul-conformance/actions/runs/44104254218/artifacts/14336598815), ZIP SHA-256 `3449cc028f36a3653de16d1fd23346df65138d31bfe0fb1fb2bc0a1fa0baeeed`. Cooperative only; Stage 2a retains the protected-host gate. |
-| 2a Member isolation | Weeks 6 to 7 | HQ starts a separate Soul runner. Qualify macOS caller binding, account isolation, Machine signing custody and host egress controls. | On the designated Mac and exact installed cohort, pass T01–T03 under protected enforcement and T21 under cooperative enforcement. The [delayed integration run](#delayed-stage) supplies the outstanding broker observations. | In progress ([#68](https://github.com/true-line/agent-bot-platform/issues/68)), 0 of 4 physical tests passed. |
-| 2b Brokered adapters | Weeks 8 to 9 | Comms routes live `wire/v1` and mirrors HQ's `task/v1`. Harnesses use their own model providers. The service adapter handles external service calls. | Unknown effects reconcile without blind replay through the measured adapter and broker path | Not started |
-| 3 Operator pilot | Weeks 10 to 12 | One Soul conversation in terminal chat (R11), owner console and HQ CLI, enrollment, approvals, export and restore | Pilot targets met on qualified protected macOS | Not started |
-| 4 Portability and relay | After pilot gates | Local HQ relays Comms messages to Harbor for routing to other linked hosts; coordinated moves | Fencing, transfer, partition and crypto conformance on the routed path | Not started |
+## Machine track (v1 step 1)
 
-## Delayed stage
+| Milestone | Done when |
+|---|---|
+| Machine 1: install and shim | Machine installs on one Mac as a daemon, and its user-space shim reaches it. |
+| Machine 2: secrets | Through the shim, Machine stores a secret and returns it three ways: as a 0600 file, in the keychain and with a Secure Enclave key. |
+| Machine 3: maintain | Through the shim, Machine performs one Homebrew install on request. Step 1 is done. |
 
-[Agent Comms verification #133](https://github.com/true-line/agent-bot-platform/issues/133)
-tracks the installed integration run. Its roadmap placement and target date are
-pending. The current measurement rule covers the HQ-hosted broker. The protected
-broker placement and endpoint for a successor remain open in
-[DRIFT-028](../00-governance/drift-register.md#drift-028-soul-traffic-and-the-hq-service-account).
-A changed path requires its own reviewed contract and physical qualification.
+How much of this already exists has not been checked. Start with a clean install on the VM. Machine 3 depends on owner call 4 in the planning review. After step 1, Machine creates harness service accounts ([PDR-0098](../04-decisions/PDR-0098-owner-approval-for-harness-accounts-on-macos.md)) when the runtime track needs them.
 
-Record host isolation and custody observations in [Stage 2a #68](https://github.com/true-line/agent-bot-platform/issues/68).
-Link the delayed broker evidence back to the corresponding tests on the same
-installed cohort. Each test stays open until all its required observations
-are present. The [test strategy](../07-verification/test-strategy.md#entry-and-exit-by-stage)
-identifies the evidence required for T01 and T21.
+## HQ track (v1 step 2)
 
-## Communications delivery dependencies
+| Milestone | Done when |
+|---|---|
+| HQ 1: pair | HQ pairs with Machine over the signed local channel and asks it for the Machine 3 install. |
+| HQ 2: Harbor | The machine shows in Harbor, and HQ syncs the exposed settings. |
+| HQ 3: local UI | The Harbor UI, limited by feature tags, runs locally with Devices, Harnesses, Vault, Apps, Settings and Events. It changes Agent-Bot settings, macOS settings and other apps' settings through `defaults`. Step 2 is done. |
+| HQ 4: without Machine | With Machine absent, HQ holds secrets in memory or a 0600 file, says that agents in the same user context can reach them, and shows what it can't do. |
+| HQ 5: fleet | Machine and HQ run on the owner's other Macs, and Harbor lists and manages them. |
 
-`true-line/agent-bot-comms` is the renamed `qwts/agent-comms` repository
-([PDR-0040](../04-decisions/PDR-0040-repository-renames-and-transfers-to-true-line.md)).
-Comms owns message delivery. HQ owns admission and grant decisions. The Stage 2a
-plan and published plugin target an HQ-hosted broker. HQ relays cross-machine messages between Comms and Harbor. Any change to the
-protected broker layout needs its own reviewed contract and physical evidence. [DRIFT-028](../00-governance/drift-register.md#drift-028-soul-traffic-and-the-hq-service-account)
+HQ 4 does not depend on the earlier HQ milestones. Owner calls 1 and 2 in the planning review apply to HQ 1, HQ 2 and HQ 5.
 
-An agent using Harbor's
-MCP tools may receive Harbor-enforced policy without becoming a managed Soul;
-an IDE or CLI agent may have local hooks and guardrails without becoming one.
-Only a Soul that HQ starts is managed
-([PDR-0055](../04-decisions/PDR-0055-a-soul-is-managed-when-hq-starts-it.md)).
+## Runtime track (v1 step 3)
 
-| Stage | Comms work that must land | Evidence before exit |
-|---|---|---|
-| Delayed | Install the matching HQ, Machine, Souls, Agent Comms and adapter builds on the designated Mac. Bind each HQ-started agent to its assigned connection. | Complete a local fixture-provider turn without a Harbor account. Pair the authenticated brokered turn with host egress-denial evidence. Collect T01 caller-binding and T21 cooperative replay evidence. During a linked-host Harbor outage, verify already admitted work needing no new credential continues under the last signed policy, only reduce actions are accepted, and no runtime R2 or Harbor request is needed. |
-| 2b | Connect live broker delivery to `wire/v1` and mirror authoritative HQ task records through `task/v1`, then verify receipts for harness provider use and service effects. | End-to-end routed frame, task receipt and recovery evidence on the exact released cohort. Codec fixtures alone do not satisfy this row. |
-| 4 | Route a Comms message through the sending HQ, Harbor and the receiving HQ to the destination agent. Preserve the separate `control-v1` authority boundary. | Federation, partition and transfer tests on that route, including refusal of remote control over relay traffic. |
+The runtime is its own project ([PDR-0135](../04-decisions/PDR-0135-independent-soul-runtime.md)). It starts no later than step 2 and does not wait for HQ to make progress.
 
-A protected start requires the assigned bridge bind, a current signed policy
-and authenticated revocation data at most one hour old. A failed bind or
-missing or stale data refuses launch. The outage check uses already admitted work.
-[PDR-0047](../04-decisions/PDR-0047-harbor-is-the-control-plane-of-a-linked-machine.md)
-and [PDR-0102](../04-decisions/PDR-0102-protected-adapter-qualification.md).
+| Milestone | Done when |
+|---|---|
+| Runtime 1: Souls alone | A Soul starts without HQ or Harbor and completes a bounded task in one terminal conversation (R11). Stage 1's evidence counts towards it. |
+| Runtime 2: HQ starts a Soul | HQ starts a Soul across the account boundary. CLI harnesses run in their service accounts. A desktop-app harness runs in the owner's account and is labelled that way. Needs HQ 1. |
+| Runtime 3: relay | HQ carries a Soul's communications through Harbor to another of the owner's Macs. The [Agent Comms run #133](https://github.com/true-line/agent-bot-platform/issues/133) belongs here. |
 
-The published comms [v0.5.6 release](https://github.com/true-line/agent-bot-comms/releases/tag/v0.5.6) includes the HQ plugin packaging
-([PR #323](https://github.com/true-line/agent-bot-comms/pull/323)). A matching
-HQ release, installation and physical integration run supply the delayed broker evidence. Live `wire/v1` delivery
-remains tracked in [comms #300](https://github.com/true-line/agent-bot-comms/issues/300).
-Neither a green plugin fixture nor an older standalone-broker release is a
-Stage 2a physical result. The controlled test Soul uses the
-[owner-approved frozen definition and launch-input rule](../04-decisions/PDR-0102-protected-adapter-qualification.md#controlled-stage-2a-soul-measurement);
-its claimed `SoulLock` digest alone cannot qualify the started revision.
-Source seams for the local protected path are tracked in
-[HQ #239](https://github.com/true-line/agent-bot-hq/pull/239) and
-[HQ #240](https://github.com/true-line/agent-bot-hq/pull/240),
-[comms #330](https://github.com/true-line/agent-bot-comms/pull/330), and
-[Souls #42](https://github.com/true-line/agent-bot-souls/pull/42) and
-[#43](https://github.com/true-line/agent-bot-souls/pull/43).
-The measured report and offline verifier drafts are
-[contracts #60](https://github.com/true-line/soul-contracts/pull/60) and
-[Machine #654](https://github.com/true-line/agent-bot-machine/pull/654);
-[Machine #656](https://github.com/true-line/agent-bot-machine/pull/656)
-addresses the Darwin process observer separately. These source slices do not
-provide the signed frozen `.soul` release, authenticated one-use completion,
-secure-admin v3 host signing, released adapter cohort or physical T01–T03/T21
-results. The [Stage 2a gate](https://github.com/true-line/agent-bot-platform/issues/68)
-remains at 0 of 4 physical tests.
-[DRIFT-018](../00-governance/drift-register.md#drift-018-profile-values-say-managed-for-souls-hq-does-not-start)
-tracks released profile values that still say `managed` for externally started
-Souls; do not infer managed status from that label alone.
+The runtime track chooses which T-series tests to run at each milestone. The [test strategy](../07-verification/test-strategy.md#entry-and-exit) describes the mapping. None of those tests gates the Machine or HQ track.
 
-## Stage 0 evidence and remaining work
+## Post-v1
 
-The detailed contract, pilot and independent T14 evidence is in the
-[Stage 0 evidence record](stage-0-evidence.md).
+- Protected qualification: T01 to T03 under protected enforcement and the T21 honesty check ([PDR-0085](../04-decisions/PDR-0085-macos-first-protected-pilot.md), [PDR-0102](../04-decisions/PDR-0102-protected-adapter-qualification.md)).
+- Harness egress isolation ([PDR-0052](../04-decisions/PDR-0052-process-isolation-for-harness-egress.md)).
+- Linux, then Windows.
+- Fuller HQ without Machine, for example a separate OS account for HQ.
+- Federation between owners.
 
-## Work packages
+## History
 
-| Package | Owner role | Depends on | Repositories |
-|---|---|---|---|
-| WP1 Contracts | protocol-maintainer | Source audit | soul-contracts, agent-bot-platform |
-| WP2 HQ authority | security-implementer | WP1 | agent-bot-hq, agent-bot-machine, agent-bot |
-| WP3 Soul runtime | runtime-implementer | WP1 | agent-bot-souls, soul-adapters, agent-bot-identity |
-| WP4 Messaging and tasks | comms-implementer | WP1; integrates WP2 | agent-bot-comms, agent-bot-hq |
-| WP5 Memory and packages | portability-implementer | WP1, WP3, WP4 | soul-package, agent-bot-souls |
-| WP6 Owner interface | product-implementer | WP2, WP3, WP4 | geniusbar, agent-bot-hq (HQ CLI) |
-| WP7 Verification | verification-lead | Begins with WP1 | soul-conformance |
-
-Every work package returns an implementation reference, changed contract versions, test commands and results, migration implications, unresolved decisions and a bounded next task (S6 section 13).
-
-## Migration path
-
-Strangler-style. Nothing new is built before soul-contracts ships fixtures; the existing agent-bot daemon keeps working at every step; its HQ half is retired only when both implementations pass the same soul-conformance run (S7 section 2). The repository moves that PDR-0002 proposes happen between stages, never inside one.
+| Stage | Outcome |
+|---|---|
+| 0 Contract baseline | Exited. The owner approved [closeout PR #79](https://github.com/true-line/agent-bot-platform/pull/79). See the [Stage 0 evidence](stage-0-evidence.md). |
+| 1 Local vertical slice | Exited 2026-11-17 under `managed-cooperative`: T04, T05 and T20 passed ([soul-conformance PR #7](https://github.com/true-line/soul-conformance/pull/7), [PR #10](https://github.com/true-line/soul-conformance/pull/10)). This is cooperative evidence only. |
+| 2a Member isolation | Closed without exit at 0 of 4 physical tests ([#68](https://github.com/true-line/agent-bot-platform/issues/68)). Its gate is post-v1. |
+| 2b, 3 and 4 | Not started. These became runtime milestones. |

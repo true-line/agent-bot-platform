@@ -2,7 +2,7 @@
 Status: Proposed
 Doc-Type: governance
 Owner: platform-maintainer
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 ---
 
 # Drift register
@@ -167,4 +167,4 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
 ## DRIFT-029 Planning records derived from the papers
 
 - **Conflict.** Roadmap stages, T-series gates and paper-derived PDRs make HQ the enforcement host and gate the pilot on protected qualification, against the [owner statement](owner-statement.md).
-- **Resolution.** Review each against the statement, which wins meanwhile.
+- **Resolution.** Classified in the [planning review](planning-review.md). Four owner calls are open, and the statement wins meanwhile.

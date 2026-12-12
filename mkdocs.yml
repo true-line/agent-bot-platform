@@ -40,6 +40,7 @@ nav:
   - Governance:
       - 00-governance/README.md
       - 00-governance/owner-statement.md
+      - 00-governance/planning-review.md
       - 00-governance/authority-and-ownership.md
       - 00-governance/document-control.md
       - 00-governance/change-control.md
