@@ -1,12 +1,13 @@
 ---
-Status: Proposed
+Status: Superseded
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-20
+Last-Reviewed: 2026-12-12
 Date: 2026-11-18
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/89
 Affects-Repos: [agent-bot-machine, agent-bot-identity, agent-bot-hq]
 Affects: [daemon-machine-channel, trust-model]
+Superseded-By: docs/00-governance/owner-statement.md
 ---
 
 # PDR-0089 Owner approval for the first HQ account on macOS
@@ -15,6 +16,8 @@ The product owner chose a one-time transfer for the first HQ setup on a fresh
 Mac. The operator takes Machine's saved plan to the local Approvals UI and
 returns its signed proof to Machine. The owner approved the original first-HQ
 transfer in [PR #90](https://github.com/true-line/agent-bot-platform/pull/90). [Owner choice](https://github.com/true-line/agent-bot-platform/discussions/89#discussioncomment-19724884)
+
+**Superseded 2026-12-12** by the [owner statement](../00-governance/owner-statement.md). HQ pairs with Machine in HQ track milestone 1. Which account HQ runs in is an owner call in the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

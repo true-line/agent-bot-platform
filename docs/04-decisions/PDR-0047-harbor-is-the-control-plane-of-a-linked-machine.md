@@ -2,7 +2,7 @@
 Status: Accepted
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-11
+Last-Reviewed: 2026-12-12
 Date: 2026-11-11
 Accepted: 2026-11-11
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/47
@@ -13,6 +13,8 @@ Affects: [R2, R9, QA-A11Y-01, hq-v1, control-v1, identity-service-api, catalog-s
 # PDR-0047 Harbor is the control plane of a linked machine; HQ alone stays a complete deployment
 
 HQ with no Harbor link is a complete, supported deployment. When the owner links a machine, Harbor becomes its control plane: Harbor decides policy and lifecycle, and HQ remains the only place anything is enforced or executed. The most important consequence: a compromised Harbor can stop work on a linked machine but cannot add authority to it, because every action that adds authority carries the owner's device presence signature and is verified on the host.
+
+**Amended 2026-12-12.** HQ is not the sole enforcement host, and point 14's full-suite parity is not a gate. Points 4 and 12 wait on owner calls 1 and 3 in the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

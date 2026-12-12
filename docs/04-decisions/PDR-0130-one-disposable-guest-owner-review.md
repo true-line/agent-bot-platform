@@ -1,10 +1,10 @@
 ---
-Status: Accepted
+Status: Retired
 Doc-Type: decision
 Owner: product-owner
 Date: 2026-11-23
 Accepted: 2026-11-23
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/130
 Amends: PDR-0091
 Affects-Repos: [agent-bot-platform, agent-bot-machine, agent-bot-identity, soul-contracts]
@@ -22,6 +22,8 @@ review design. This narrow exception to
 and review. It does not authorize helper installation, guest account apply,
 reusable launch, or physical test credit. The ordinary same-host owner
 commands remain pinned to the local Machine key.
+
+**Retired 2026-12-12.** The one disposable guest plan is obsolete. See the [planning review](../00-governance/planning-review.md).
 
 ## Exact scope
 
