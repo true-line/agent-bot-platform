@@ -163,3 +163,8 @@ Retain headings. Move closed entries to [resolved drift](drift-register-resolved
 ## DRIFT-028 Soul traffic and the HQ service account
 
 - **Open.** HQ relays Comms to Harbor. Reconcile protected broker scope across PDR-0135, PDR-0037, PDR-0052 and PDR-0102.
+
+## DRIFT-029 Planning records derived from the papers
+
+- **Conflict.** Roadmap stages, T-series gates and paper-derived PDRs make HQ the enforcement host and gate the pilot on protected qualification, against the [owner statement](owner-statement.md).
+- **Resolution.** Review each against the statement, which wins meanwhile.

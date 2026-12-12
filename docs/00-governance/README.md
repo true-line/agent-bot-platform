@@ -11,6 +11,7 @@ How this repository keeps one version of the truth across many repositories and 
 
 | Page | Answers |
 |---|---|
+| [Owner statement of intent](owner-statement.md) | What is each piece for, in what order is it built, and what is v1? |
 | [Authority and ownership](authority-and-ownership.md) | Where does each fact live, and which source wins? |
 | [Document control](document-control.md) | What do Status, Doc-Type and Owner mean, and who sets them? |
 | [Change control](change-control.md) | What counts as a platform decision, and how is it raised and recorded? |

@@ -2,7 +2,7 @@
 Status: Accepted
 Doc-Type: governance
 Owner: product-owner
-Last-Reviewed: 2026-11-07
+Last-Reviewed: 2026-12-12
 Decided-By: PDR-0001
 ---
 
@@ -22,6 +22,7 @@ A component's design, build, internal modules, local ADRs and changelog stay in 
 
 | Fact | Home | Form |
 |---|---|---|
+| The owner's intent: what each piece is for, build order, v1 scope | platform [owner statement](owner-statement.md) | Prose, in the owner's words |
 | Vision, scope, users | platform `docs/01-concept/` | Prose |
 | Product requirements (R) and quality attributes (QA) | platform `registry/requirements.yaml` | Registry, generated pages |
 | What each conformance test must prove (T) | platform `registry/tests.yaml` | Registry, generated pages |
@@ -43,13 +44,14 @@ A component's design, build, internal modules, local ADRs and changelog stay in 
 When sources disagree, rank tells you which is the current description. It does not make the conflict acceptable: every conflict becomes a DRIFT entry.
 
 1. **The owner's explicit instruction** in the current task.
-2. **Accepted PDRs**, newest first.
-3. **Approved requirements** in `registry/requirements.yaml`.
-4. **Contracts in soul-contracts** for the shape of a record. A schema that contradicts a requirement is a defect in one of them, not a waiver.
-5. **Accepted platform pages** (architecture, strategy, catalog).
-6. **Component ADRs and specs**, within the limits set by items 1 to 5.
-7. **Draft and Proposed platform pages.** They describe intent and may change.
-8. **Papers and archive.** They are the reasoning behind a decision, not the decision.
+2. **The [owner statement of intent](owner-statement.md).** A PDR, requirement, roadmap stage or test gate that conflicts with it yields to it.
+3. **Accepted PDRs**, newest first.
+4. **Approved requirements** in `registry/requirements.yaml`.
+5. **Contracts in soul-contracts** for the shape of a record. A schema that contradicts a requirement is a defect in one of them, not a waiver.
+6. **Accepted platform pages** (architecture, strategy, catalog).
+7. **Component ADRs and specs**, within the limits set by items 1 to 6.
+8. **Draft and Proposed platform pages.** They describe intent and may change.
+9. **Papers and archive.** They are reference material written by AI agents. They are not requirements and do not state the owner's intent.
 
 Code shows what a component currently does. It never defines what the platform intends; a mismatch is a defect or a DRIFT entry.
 
