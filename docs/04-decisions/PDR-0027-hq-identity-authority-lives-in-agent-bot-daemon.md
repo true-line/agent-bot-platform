@@ -12,7 +12,7 @@ Affects: [hq-plugin-contract, trust-model, topology]
 
 # PDR-0027 HQ identity authority lives in agent-bot-daemon
 
-All of HQ's identity authority is a built-in part of HQ in agent-bot-daemon: enrollment, the identity-service link, the device key and signer, credential references, grants and approvals. agent-bot-identity's `hq-plugin-contract` plugin registers member surfaces only (MCP tools, CLI commands, hook handlers), and they resolve to broker queries. Each repository stays in one trust domain, and code that holds authority is reviewed and signed under HQ's rules in one place. This closes DRIFT-016.
+HQ's identity workflow is a built-in part of HQ in agent-bot-daemon: enrollment, the identity-service link, credential references, grants and approvals. Device keys and signing belong to Machine under PDR-0091, except as PDR-0093 allows. agent-bot-identity's `hq-plugin-contract` plugin registers member surfaces only (MCP tools, CLI commands, hook handlers), and they resolve to broker queries. Each repository stays in one trust domain, and code that holds authority is reviewed and signed under HQ's rules in one place. This closes DRIFT-016.
 
 **Amended 2026-12-12.** Device keys and signing belong to Machine under PDR-0091, except as PDR-0093 allows. Enrollment and grants stay in HQ. See the [planning review](../00-governance/planning-review.md).
 
@@ -25,7 +25,7 @@ All of HQ's identity authority is a built-in part of HQ in agent-bot-daemon: enr
 
 ## Decision
 
-1. **HQ identity authority is built into HQ.** Enrollment, the identity-service link, the device key and signer, credential references, grants and approvals are part of HQ core in agent-bot-daemon. They are not a plugin, and no other repository ships them.
+1. **HQ identity authority is built into HQ.** Enrollment, the identity-service link, credential references, grants and approvals are part of HQ core in agent-bot-daemon. The device key and signer belong to Machine under PDR-0091, except as PDR-0093 allows. They are not a plugin, and no other repository ships them.
 2. **agent-bot-identity's plugin registers member surfaces only.** Through `hq-plugin-contract` it registers MCP tools, CLI commands and hook handlers that members run in the Soul. Each one resolves to a broker query and never to direct authority.
 3. **The catalog says so.** agent-bot-identity's catalog entry names the member-surface scope, and the `hq-plugin-contract` seam note cites this record.
 

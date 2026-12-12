@@ -53,6 +53,7 @@ The owner approved all four recommendations on 2026-12-12.
 | 0121 | Drop | None | Stage 2a snapshot custody. |
 | 0130 | Drop | None | A one-off plan for one disposable VM. |
 | 0135 | Keep | Runtime | Independent runtime, as the statement says. Ready to accept. |
+| 0141 | Keep | Machine | New. Owner decision 4: Homebrew reaches its own sources. |
 
 ## Stages and work packages
 

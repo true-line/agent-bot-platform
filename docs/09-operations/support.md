@@ -2,7 +2,7 @@
 Status: Draft
 Doc-Type: reference
 Owner: platform-maintainer
-Last-Reviewed: 2026-11-17
+Last-Reviewed: 2026-12-12
 Scope: support model, hosts, escalation
 ---
 
@@ -14,9 +14,9 @@ What support owes operators and what operators owe support.
 
 | Host | Profile | Status |
 |---|---|---|
-| macOS | Protected pilot target | Stage 2a qualification pending. Use the observed profile until the declared macOS configuration passes. [Pilot host decision](../04-decisions/PDR-0085-macos-first-protected-pilot.md) |
-| Linux | Secondary | Keep cohort-specific evidence. Protected support requires separate Linux qualification. |
-| Windows | Secondary | Qualification and implementation are pending. |
+| macOS | v1 host | Protected qualification is post-v1. Each install reports its observed profile ([owner statement](../00-governance/owner-statement.md)). |
+| Linux | Post-v1 | Keep cohort-specific evidence. Protected support requires separate Linux qualification. |
+| Windows | Post-v1, after Linux | Qualification and implementation are pending. |
 | Declared reference machine | — | latency targets (§14); [UNSPECIFIED] hardware spec for local models |
 
 Workflow differences: none in features; containment differs —

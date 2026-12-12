@@ -1,8 +1,8 @@
 ---
-Status: Draft
+Status: Retired
 Doc-Type: interface
 Owner: product-owner
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Normative-Source: PDR-0102, PDR-0121
 ---
 
@@ -17,6 +17,8 @@ when matching contract and implementations are released. Until then the
 current root-owned staging and snapshot rule below remains the protected
 qualification gate. The owner rejected a root helper; the current nonroot
 Machine draft cannot satisfy that gate by adding one.
+
+**Retired 2026-12-12.** Stage 2a closed without exit. PDR-0102 is superseded and PDR-0121 is retired, so this rule is history. Protected qualification is [post-v1](../../10-program/roadmap.md#post-v1) and will need a fresh rule.
 
 This gate measures the HQ-hosted broker layout. A change of broker placement requires separate qualification (DRIFT-028).
 

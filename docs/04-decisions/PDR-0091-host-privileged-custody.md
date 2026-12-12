@@ -22,7 +22,8 @@ account or the operator declines to create a dedicated HQ account.
 
 **Existing network boundary reaffirmed (2026-11-22).** Agent Bot processes
 under secure-admin or root privileges have no direct network access, in any
-profile or entry point. HQ performs network exchange and sends fixed,
+profile or entry point, except Machine's Homebrew operation reaching Homebrew's
+own sources ([PDR-0141](PDR-0141-machine-homebrew-network-access.md)). HQ performs network exchange and sends fixed,
 authenticated local requests to Machine. This was the purpose of the
 HQ–Machine link from the start, not a new permission or exception.
 [PDR-0121](PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md)
