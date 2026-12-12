@@ -20,7 +20,7 @@ This page is the [DRIFT-029](drift-register.md#drift-029-planning-records-derive
 
 The owner approved all four recommendations on 2026-12-12.
 
-1. **Installs requested from Harbor.** [PDR-0047](../04-decisions/PDR-0047-harbor-is-the-control-plane-of-a-linked-machine.md) stands for v1: an install that Harbor relays carries the owner's device presence signature from that Mac. Step 2 only needs a local request. Revisit when fleet management starts.
+1. **Installs requested from Harbor.** [PDR-0047](../04-decisions/PDR-0047-harbor-is-the-control-plane-of-a-linked-machine.md) stands for the pilot: an install that Harbor relays carries the owner's device presence signature from that Mac. Step 2 only needs a local request. Revisit when fleet management starts.
 2. **HQ's account when Machine is installed.** HQ runs in its own service account, as agent-bot-daemon D6 says. Machine creates it at install, and pairing is the only ceremony. [PDR-0089](../04-decisions/PDR-0089-owner-approval-for-the-first-hq-account-on-macos.md)'s signed-plan transfer is gone. This also meets PDR-0093's dedicated-account condition.
 3. **Contracts before code.** A contract ships with the first release that uses it. Implementation merges no longer wait for soul-contracts schemas and negative fixtures. R7 and PDR-0047 point 12 change to match.
 4. **Machine's network access for Homebrew.** Machine's Homebrew operation may reach Homebrew's own sources, and nothing else changes in [PDR-0091](../04-decisions/PDR-0091-host-privileged-custody.md). [PDR-0141](../04-decisions/PDR-0141-machine-homebrew-network-access.md) records it under PDR-0091's change control.
@@ -65,7 +65,7 @@ The owner approved all four recommendations on 2026-12-12.
 
 ## Requirements and tests
 
-- **Keep:** R1, R3 to R6 and R10 to R12 on the runtime track. R8, because a limited HQ and a desktop-app harness say what they are. R9, because the pieces are independent. QA-A11Y-01 covers HQ's local UI in v1.
+- **Keep:** R1, R3 to R6 and R10 to R12 on the runtime track. R8, because a limited HQ and a desktop-app harness say what they are. R9, because the pieces are independent. QA-A11Y-01 covers HQ's local UI in the pilot.
 - **Amended R2:** Machine performs privileged operations, HQ requests them and connects to Harbor, a relayed install carries device presence, and no remote tier gets an execution channel.
 - **Amended R7:** a versioned contract ships with the first release that depends on it. N and N-1 stay.
 - **`first-gate` values** keep their stage numbers. Stages 0 and 1 are history, 2a is post-v1, and 2b to 4 are runtime milestones.
