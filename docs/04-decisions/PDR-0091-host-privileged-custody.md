@@ -2,7 +2,7 @@
 Status: Proposed
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-19
+Last-Reviewed: 2026-12-12
 Date: 2026-11-19
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/91
 Affects-Repos: [agent-bot-platform, agent-bot-hq, agent-bot-machine, agent-bot-identity, soul-conformance]
@@ -18,7 +18,7 @@ trusted executor and keyd perform those operations in the secure
 administrative account. This also applies when HQ runs in an ordinary
 account or the operator declines to create a dedicated HQ account.
 
-**Dated amendment.** [PDR-0093](PDR-0093-standalone-hq-secure-enclave-signing.md) records the narrowly approved standalone signing exception. This earlier record is preserved.
+**Dated amendment.** [PDR-0093](PDR-0093-standalone-hq-secure-enclave-signing.md) records the narrowly approved standalone signing exception. This earlier record is preserved. [PDR-0141](PDR-0141-machine-homebrew-network-access.md) (2026-12-12) lets Machine's Homebrew operation reach Homebrew's sources, and nothing else.
 
 **Existing network boundary reaffirmed (2026-11-22).** Agent Bot processes
 under secure-admin or root privileges have no direct network access, in any

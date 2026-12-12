@@ -1,12 +1,13 @@
 ---
-Status: Proposed
+Status: Superseded
 Doc-Type: decision
 Owner: product-owner
 Date: 2026-11-21
-Last-Reviewed: 2026-11-21
+Last-Reviewed: 2026-12-12
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/102
 Affects-Repos: [agent-bot-platform, agent-bot-machine, agent-bot-hq, agent-bot-souls, agent-bot-comms, soul-adapters, soul-contracts, soul-conformance]
 Affects: [R8, trust-model]
+Superseded-By: docs/00-governance/owner-statement.md
 ---
 
 # PDR-0102 Verify protected adapter qualification offline
@@ -15,6 +16,8 @@ The owner approved this trust model for protected adapter launches. A package
 build identifies what was produced. Qualification also requires independent
 evidence of how the exact package and harness behaved on the declared host.
 [Owner decision](https://github.com/true-line/agent-bot-platform/discussions/102#discussioncomment-19798348).
+
+**Superseded 2026-12-12** by the [owner statement](../00-governance/owner-statement.md). Protected adapter qualification is post-v1. See the [planning review](../00-governance/planning-review.md).
 
 **Proposed dated successor (2026-11-22):**
 [PDR-0121](PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md)

@@ -40,6 +40,7 @@ nav:
   - Governance:
       - 00-governance/README.md
       - 00-governance/owner-statement.md
+      - 00-governance/planning-review.md
       - 00-governance/authority-and-ownership.md
       - 00-governance/document-control.md
       - 00-governance/change-control.md
@@ -95,6 +96,7 @@ nav:
       - Host custody decisions (2026-11-19):
           - 04-decisions/PDR-0091-host-privileged-custody.md
           - 04-decisions/PDR-0093-standalone-hq-secure-enclave-signing.md
+          - 04-decisions/PDR-0141-machine-homebrew-network-access.md
       - 04-decisions/PDR-0098-owner-approval-for-harness-accounts-on-macos.md
       - 04-decisions/PDR-0102-protected-adapter-qualification.md
       - 04-decisions/PDR-0121-machine-admin-custody-for-stage-2a-snapshots.md

@@ -2,7 +2,7 @@
 Status: Proposed
 Doc-Type: governance
 Owner: platform-maintainer
-Last-Reviewed: 2026-11-16
+Last-Reviewed: 2026-12-12
 ---
 
 # Resolved drift
@@ -57,3 +57,8 @@ Full records of the [drift register](drift-register.md) entries that are resolve
 - **Conflict.** R7/T14 require supported-major interoperability and semantic refusals. The conformance T14 stub required a protected profile while the overview allowed unenforced cooperative checks to pass; neither established the required semantic observations.
 - **Resolved.** [PDR-0075](../04-decisions/PDR-0075-t14-supported-major-inventory-and-profile-evidence.md) and its reviewed inventory are accepted on platform main. [soul-conformance PR #1](https://github.com/true-line/soul-conformance/pull/1), merged at `34a2375c106d734cb59c17cd6370020268672b62`, adopts the inventory, asserts mandatory semantic checks and replaces the T14 stub guidance. [soul-conformance PR #5](https://github.com/true-line/soul-conformance/pull/5) updated the overview to require the T14 semantic checks. Its [post-merge run](https://github.com/true-line/soul-conformance/actions/runs/43976773789) passed before the owner approved [platform closeout PR #79](https://github.com/true-line/agent-bot-platform/pull/79).
 - **Evidence and scope.** [Post-merge qualification](https://github.com/true-line/soul-conformance/actions/runs/43959463020) passes 16 implemented checks and 119 fixture verdicts. N-1 is explicitly inapplicable under the reviewed first-major inventory, with zero previous-major executions. The [roadmap](../10-program/stage-0-evidence.md#independent-t14-report-and-exit-proposal) retains the cohort/profile limits and records the separate owner Stage 0 confirmation mechanism.
+
+## DRIFT-029 Planning records derived from the papers
+
+- **Conflict.** Roadmap stages, T-series gates and paper-derived PDRs made HQ the enforcement host and gated the pilot on protected qualification, against the [owner statement](owner-statement.md).
+- **Resolved 2026-12-12.** The [planning review](planning-review.md) classifies every PDR, stage, requirement and gate. The [roadmap](../10-program/roadmap.md) now has Machine, HQ and runtime tracks. The owner settled the four open questions the same day, and [PDR-0141](../04-decisions/PDR-0141-machine-homebrew-network-access.md) records the one that changes PDR-0091.

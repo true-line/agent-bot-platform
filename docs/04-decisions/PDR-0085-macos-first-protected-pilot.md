@@ -1,13 +1,14 @@
 ---
-Status: Accepted
+Status: Superseded
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-17
+Last-Reviewed: 2026-12-12
 Date: 2026-11-17
 Accepted: 2026-11-17
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/85
 Affects-Repos: [agent-bot-platform, agent-bot-hq, agent-bot-machine, soul-conformance]
 Affects: [R8, scope, quality-bar, trust-model]
+Superseded-By: docs/00-governance/owner-statement.md
 ---
 
 # PDR-0085 Qualify protected macOS first for the operator pilot
@@ -16,6 +17,8 @@ The owner chose macOS for the first protected operator pilot on 2026-11-17.
 The owner approved the policy on [PR #87](https://github.com/true-line/agent-bot-platform/pull/87#pullrequestreview-5945288923).
 This acceptance sets rollout order. Stage exit still requires the host evidence
 below. [Discussion #85](https://github.com/true-line/agent-bot-platform/discussions/85)
+
+**Superseded 2026-12-12** by the [owner statement](../00-governance/owner-statement.md). v1 is macOS only. Protected qualification is post-v1. See the [planning review](../00-governance/planning-review.md).
 
 **Custody clarification (2026-11-19).** For the paired Mac in T02, HQ requests
 the signature over its paired channel. Machine authorizes the request and

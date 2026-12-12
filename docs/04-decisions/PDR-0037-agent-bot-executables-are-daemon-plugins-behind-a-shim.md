@@ -2,7 +2,7 @@
 Status: Accepted
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-08
+Last-Reviewed: 2026-12-12
 Date: 2026-11-08
 Accepted: 2026-11-08
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/37
@@ -13,6 +13,8 @@ Affects: [identity-cli, hq-plugin-contract]
 # PDR-0037 agent-bot executables are daemon plugins behind a shim
 
 Each component ships its own `agent-bot-*` executable. `agent-bot` is a light shim CLI that hands `agent-bot <name> …` to `agent-bot-<name>`. When agent-bot-daemon is installed, every `agent-bot-*` package is a plugin to it. This is the owner's existing design. The platform records did not state it, and the agent-bot-daemon plan read them as one CLI owned by agent-bot-identity.
+
+**Amended 2026-12-12.** Keep one executable per component and the `agent-bot` shim. A package is not required to register as an HQ plugin, because Machine and Souls run without HQ. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

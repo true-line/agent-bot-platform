@@ -1,10 +1,10 @@
 ---
-Status: Accepted
+Status: Retired
 Doc-Type: decision
 Owner: product-owner
 Date: 2026-11-22
 Accepted: 2026-11-22
-Last-Reviewed: 2026-11-22
+Last-Reviewed: 2026-12-12
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/121
 Amends: PDR-0102
 Affects-Repos: [agent-bot-platform, soul-contracts, agent-bot-machine, agent-bot-hq, agent-bot-souls, soul-conformance]
@@ -21,6 +21,8 @@ qualification-only Agent Bot managed source, frozen snapshot and claim custody s
 [PDR-0102](PDR-0102-protected-adapter-qualification.md). It does not grant a
 protected launch or a physical test result. [Decision discussion and recorded
 owner direction](https://github.com/true-line/agent-bot-platform/discussions/121#discussioncomment-19815746).
+
+**Retired 2026-12-12.** Stage 2a closed without exit. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

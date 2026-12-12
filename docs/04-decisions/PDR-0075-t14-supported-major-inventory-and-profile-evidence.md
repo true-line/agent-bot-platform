@@ -23,7 +23,7 @@ the decision context. This acceptance does not declare T14 or Stage 0 complete.
 
 ## Context
 
-- Approved [R7](../02-requirements/product-requirements.md#r7-contracts-first-n-and-n-1)
+- Approved [R7](../02-requirements/product-requirements.md#r7-versioned-contracts-n-and-n-1)
   requires the current and previous supported major contract versions with
   explicit capability negotiation. [T14](../07-verification/conformance-catalog.md)
   specifies N-1 and unknown-required-capability stimuli. Neither defines the

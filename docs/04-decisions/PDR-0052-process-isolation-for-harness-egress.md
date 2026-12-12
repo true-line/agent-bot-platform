@@ -2,7 +2,7 @@
 Status: Accepted
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-21
+Last-Reviewed: 2026-12-12
 Date: 2026-11-12
 Accepted: 2026-11-21
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/52
@@ -13,6 +13,8 @@ Affects: [R3, trust-model]
 # PDR-0052 Isolate network access at harness launch
 
 The owner selected process isolation in [Discussion #52](https://github.com/true-line/agent-bot-platform/discussions/52), approved the [relay assignment](https://github.com/true-line/agent-bot-platform/pull/111#issuecomment-7069182793), and approved this [per-installation bridge credential amendment](https://github.com/true-line/agent-bot-platform/pull/114#issuecomment-7069861743) on 2026-11-21. [PDR-0085](PDR-0085-macos-first-protected-pilot.md) sets macOS first.
+
+**Amended 2026-12-12.** Harness egress isolation is a post-v1 target, not a gate. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 

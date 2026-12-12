@@ -2,7 +2,7 @@
 Status: Draft
 Doc-Type: explanation
 Owner: platform-maintainer
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Sources: S6 §4; S8; agent-bot-hq D4
 ---
 
@@ -43,7 +43,7 @@ member. How per-member principals and private state are provided under
 it, and whether a shared harness account can earn `protected`, are
 unspecified.
 
-Stage 2a requires protected T01–T03 on the declared macOS pilot host plus the cooperative T21 refusal check. The [roadmap](../10-program/roadmap.md#delayed-stage) tracks the installed Agent Comms evidence for those gates.
+A protected claim requires T01–T03 under protected enforcement on a declared macOS host plus the cooperative T21 refusal check. That qualification is [post-v1](../10-program/roadmap.md#post-v1).
 
 ## What "cooperative" honestly means
 

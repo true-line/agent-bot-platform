@@ -2,7 +2,7 @@
 Status: Draft
 Doc-Type: strategy
 Owner: verification-lead
-Last-Reviewed: 2026-11-26
+Last-Reviewed: 2026-12-12
 Sources: S6 §13, §14; S7 §4
 ---
 
@@ -21,31 +21,22 @@ How the platform proves it meets its requirements, from contract fixtures to the
 | Evaluation | A candidate revision beats its baseline on held-out tasks per eval cell | soul-conformance eval harness | dream runs and release candidates |
 | Pilot | Functional and operational targets with real adapters | verification-lead with the pilot cohort | the declared pilot hosts |
 
-## Entry and exit by stage
+## Entry and exit
 
-A stage exits only when every test gated at or before it passes on the exact supported host and adapter versions (S6 section 14). "Blocked or reported as unenforced" passes a weaker development profile, never the protected one.
+The [roadmap](../10-program/roadmap.md) has three tracks. Machine and HQ milestones exit when their "done when" holds on the owner's Macs: first on a fresh VM, then on one physical Mac. No T-series test gates those two tracks.
 
-| Stage | Exit evidence (S6 section 13) | Tests |
+The runtime track uses the T series. The table maps the earlier stage gates to it. Each test is run on the configuration actually installed, and the result reports the profile that was observed.
+
+| Earlier gate | Tests | Now |
 |---|---|---|
-| 0 Contract baseline | Shared fixtures validate in both runtime and broker | T14 |
-| 1 Local vertical slice | One task completes with scoped proposals and one final commitment | T04, T05, T20 |
-| 2a Member isolation | Caller binding, Machine signing custody and host egress denial on the designated Mac under protected enforcement, plus cooperative profile honesty | T01, T02, T03, T21 |
-| 2b Brokered adapters | Unknown effects reconcile without blind replay | T06 to T11, T17 to T19, T23, T25, T26 |
-| 3 Operator pilot | Pilot tasks meet functional and operational targets | T16, T22, T24, T27 to T30 |
-| 4 Portability and relay | Fencing, transfer, partition and cryptographic conformance | T12, T13, T15 |
+| 0 Contract baseline | T14 | Passed. History. |
+| 1 Local vertical slice | T04, T05, T20 | Passed under `managed-cooperative`. Cooperative evidence only, not a protected claim. |
+| 2a Member isolation | T01, T02, T03, T21 | Post-v1: the protected qualification. |
+| 2b Brokered adapters | T06 to T11, T17 to T19, T23, T25, T26 | Runtime 2 and Runtime 3, as the track needs them. |
+| 3 Operator pilot | T16, T22, T24, T27 to T30 | Runtime track, after Runtime 2. |
+| 4 Portability and relay | T12, T13, T15 | Runtime 3 and post-v1 federation. |
 
-Stage 1 acceptance requires T04, T05 and T20 to demonstrate their required semantic observations under `managed-cooperative`; a blocked, skipped or reported-as-unenforced observation is not a pass. That evidence qualifies task-source authority, deduplication and proposal/finalization semantics only and makes no protected-host containment claim. Stage 2a's protected-label gate remains separate: T01 to T03 pass under `managed-protected`, while T21 is the negative honesty check run under `managed-cooperative` and passes only when receipts name cooperative and every protected claim is refused with `profile_insufficient`. Together T01 to T03 and T21 gate a protected claim. A later release claiming `managed-protected` still follows the exact-cohort cumulative gate above; this Stage 1 cooperative result is not protected evidence. This clarification does not resolve the `managed-*` naming conflict recorded in [DRIFT-018](../00-governance/drift-register.md#drift-018-profile-values-say-managed-for-souls-hq-does-not-start).
-
-The [delayed Agent Comms run](../10-program/roadmap.md#delayed-stage) supplies
-integration evidence for Stage 2a on the exact installed cohort. For T01,
-present another agent’s copied handle to the broker and verify refusal before
-the protected operation. Repeat after HQ restart. For T21, replay the protected
-suite under the cooperative profile, verify every receipt names cooperative
-and verify each protected claim is refused with `profile_insufficient`.
-Link those results from [#133](https://github.com/true-line/agent-bot-platform/issues/133)
-to [#68](https://github.com/true-line/agent-bot-platform/issues/68).
-Scheduling an observation under #133 keeps its Stage 2a test open until the
-designated Mac supplies that observation.
+A blocked, skipped or unenforced observation is not a pass. A cooperative result never supports a protected claim. [DRIFT-018](../00-governance/drift-register.md#drift-018-profile-values-say-managed-for-souls-hq-does-not-start) still tracks the `managed-*` naming conflict.
 
 The full specification of each test is in the [conformance catalog](conformance-catalog.md); its requirement coverage is in the [traceability matrix](../02-requirements/traceability-matrix.md).
 
@@ -59,4 +50,4 @@ Every result names the definition revision, policy digest, dependency versions, 
 
 ## Environments
 
-Stage 2a qualifies protected macOS first. Linux and Windows qualify separately. Each result applies to its declared host and configuration. [Host priority](../04-decisions/PDR-0085-macos-first-protected-pilot.md) Stages 1 and 2 may use deterministic simulators for providers and services (S6 section 2); the pilot must use approved real adapters.
+v1 is macOS only, per the [owner statement](../00-governance/owner-statement.md). Linux and then Windows follow after v1. Each result applies to its declared host and configuration. Runtime milestones may use deterministic simulators for providers and services (S6 section 2); a pilot with users must use approved real adapters.

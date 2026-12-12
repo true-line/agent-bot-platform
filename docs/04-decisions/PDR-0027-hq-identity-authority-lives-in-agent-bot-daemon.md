@@ -2,7 +2,7 @@
 Status: Accepted
 Doc-Type: decision
 Owner: product-owner
-Last-Reviewed: 2026-11-08
+Last-Reviewed: 2026-12-12
 Date: 2026-11-08
 Accepted: 2026-11-08
 Discussion: https://github.com/true-line/agent-bot-platform/discussions/27
@@ -13,6 +13,8 @@ Affects: [hq-plugin-contract, trust-model, topology]
 # PDR-0027 HQ identity authority lives in agent-bot-daemon
 
 All of HQ's identity authority is a built-in part of HQ in agent-bot-daemon: enrollment, the identity-service link, the device key and signer, credential references, grants and approvals. agent-bot-identity's `hq-plugin-contract` plugin registers member surfaces only (MCP tools, CLI commands, hook handlers), and they resolve to broker queries. Each repository stays in one trust domain, and code that holds authority is reviewed and signed under HQ's rules in one place. This closes DRIFT-016.
+
+**Amended 2026-12-12.** Device keys and signing belong to Machine under PDR-0091, except as PDR-0093 allows. Enrollment and grants stay in HQ. See the [planning review](../00-governance/planning-review.md).
 
 ## Context
 
